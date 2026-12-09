@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOD 安装排错思路：从日志看懂报错并逐步还原</title>
+<meta name="description" content="一篇关于 Illusion 系列模组安装排错的方法文章：如何读日志、如何二分定位问题插件、如何回滚到稳定状态。">
+<link rel="canonical" href="https://wailianbot1.github.io/fcnso-com-cn/">
+<meta property="og:title" content="MOD 安装排错思路：从日志看懂报错并逐步还原">
+<meta property="og:description" content="一篇关于 Illusion 系列模组安装排错的方法文章：如何读日志、如何二分定位问题插件、如何回滚到稳定状态。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wailianbot1.github.io/fcnso-com-cn/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MOD 安装排错思路：从日志看懂报错并逐步还原", "description": "一篇关于 Illusion 系列模组安装排错的方法文章：如何读日志、如何二分定位问题插件、如何回滚到稳定状态。", "inLanguage": "zh-CN", "mainEntityOfPage": "https://wailianbot1.github.io/fcnso-com-cn/", "author": {"@type": "Organization", "name": "游戏资料笔记"}, "datePublished": "2026-12-09"}</script>
+<style>
+body{margin:0;background:#f2faf6;color:#222;font:16px/1.85 "Noto Serif SC","Songti SC",serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px;background:#fff;min-height:100vh;box-shadow:0 0 20px rgba(0,0,0,.05)}
+h1{font-size:1.6rem;line-height:1.4;color:#2e7d5b;margin:.4em 0 .6em}
+h2{font-size:1.2rem;border-left:4px solid #2e7d5b;padding-left:10px;margin:1.6em 0 .6em}
+a{color:#2e7d5b} table{border-collapse:collapse;width:100%;margin:1em 0} th,td{border:1px solid #ddd;padding:8px 10px;text-align:left} th{background:#f2faf6}
+dt{font-weight:bold;margin-top:.8em} dd{margin:.2em 0 0 1em}
+.nav{font-size:.9rem;color:#777} footer{margin-top:2.5em;padding-top:1em;border-top:1px solid #eee;font-size:.85rem;color:#777}
+</style>
+</head>
+<body>
+<main>
+<div class="nav"><a href="https://wailianbot1.github.io/">资料笔记目录</a> › 游戏资料</div>
+<article>
+<h1>MOD 装不上、游戏起不来？按这个顺序排</h1>
+<p>装模组出问题是常态，不是意外。成熟玩家和新手的差别，不在于是否遇到问题，而在于是否有一套固定的排查方法。下面这套方法，在大多数场景下都管用。</p>
+<h2>第一步：先看日志</h2>
+<p>插件框架一般会生成日志文件。打开它，从最后往前找带有 Error 的行，记下其中出现的文件名或插件名。比起搜索「闪退怎么办」，带着具体名字去查，命中率高得多。</p>
+<h2>第二步：二分法定位</h2>
+<ol><li>把所有新增模组移到一个临时文件夹。</li><li>放回一半，启动测试。</li><li>出问题就缩小到这一半，否则测试另一半。</li><li>重复，直到找到罪魁祸首。</li></ol>
+<h2>第三步：确认版本匹配</h2>
+<ul><li>游戏本体版本与插件说明是否对应。</li><li>前置依赖是否齐全。</li><li>是否同时安装了功能重复的插件。</li></ul>
+<h2>第四步：回滚</h2>
+<p>如果实在找不到原因，就回到最近一次备份。因此建议每装一批模组之前，都对关键目录做一次完整备份。备份比任何经验都管用。</p>
+<h2>几个高频原因</h2>
+<p>路径含中文、杀毒软件拦截、缺少运行库、旧版本残留文件，这四类原因占据了大多数案例。</p>
+<p>完整的步骤整理在 <a href="https://fcnso.com.cn/guide/">安装排错指南</a>，资料站主页是 <a href="https://fcnso.com.cn/">i社游戏中文资料站</a>，其他中文资料可见 <a href="https://illusiong.com/">illusiong.com</a>。</p>
+<h2>补充：养成记录习惯</h2>
+<p>建议为每次改动写一行简短的记录，例如日期、改了什么、结果如何。出现问题时，这份记录能帮你迅速回忆，不必凭印象猜测，排查效率会提高很多。</p>
+</article>
+<footer>本页为玩家整理的游戏资料笔记，内容仅供参考，更新于 2026-12-09。 <a href="https://wailianbot1.github.io/">返回目录</a></footer>
+</main>
+</body>
+</html>
