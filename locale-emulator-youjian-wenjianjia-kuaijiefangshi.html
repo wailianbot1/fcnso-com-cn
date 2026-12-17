@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locale Emulator 右键没有选项怎么办：Win11「显示更多选项」、文件夹被移动、快捷方式三种情况</title>
+<meta name="description" content="Locale Emulator 右键没有选项怎么办：Win11「显示更多选项」、文件夹被移动、快捷方式三种情况">
+<link rel="canonical" href="https://wailianbot1.github.io/fcnso-com-cn/locale-emulator-youjian-wenjianjia-kuaijiefangshi.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/fcnso-com-cn/">资料笔记</a></p>
+<h1>Locale Emulator 右键没有选项怎么办：Win11「显示更多选项」、文件夹被移动、快捷方式三种情况</h1>
+<p>装好 Locale Emulator 以后，在游戏的 exe 上点右键，却找不到「Locale Emulator」这一项，或者点了没反应，这是用它玩日文游戏时最常遇到的问题。多数情况下程序本身没有坏，是菜单被系统收起来了，或者安装时写入的记录失效了。下面按出现的原因分开讲，再给一个不依赖右键菜单的办法。</p>
+<p>本文说的日文游戏指在电脑（Windows）上运行的 PC 游戏，不是手机游戏，Locale Emulator 本身也是 Windows 上的工具。这些游戏只有 PC 电脑版，没有手机版。</p>
+<h2>情况一：Windows 11 把旧式菜单收进了「显示更多选项」</h2>
+<p>Windows 11 默认的右键菜单是精简版，很多旧式程序添加的菜单项不会直接显示在第一层。在 exe 上右键以后，先点菜单最下面的「显示更多选项」，或者按快捷键 Shift+F10 打开完整菜单，再找 Locale Emulator。不少人说的「右键没有选项」，其实只是被收进了这一层，并不是没装上。</p>
+<p>如果经常要用，也可以在设置里把右键菜单改回完整样式，不过这一步改的是系统设置，只想偶尔用一次的话，点「显示更多选项」就够了。</p>
+<h2>情况二：安装以后移动或删除了 Locale Emulator 的文件夹</h2>
+<p>LEInstaller 安装时，只是往 Windows 注册表里写入右键菜单处理程序所在的位置，并不会把文件复制到系统目录。所以安装完以后，如果把 Locale Emulator 的文件夹挪到别的盘、改了名字，或者清理下载文件夹时顺手删掉了，右键菜单里的这一项就会失效。</p>
+<p>处理办法：</p>
+<ul><li>如果还记得原来的位置，把文件夹移回原处，菜单通常会恢复。</li><li>如果已经移动过，先运行 LEInstaller 卸载，再从现在的位置重新安装一次。</li><li>以后解压时就放到一个固定的位置，比如某个专门放工具的文件夹，不要放在下载文件夹或临时文件夹里。</li></ul>
+<h2>情况三：安装记录没有生效</h2>
+<ul><li>安装完没有重启资源管理器：安装后菜单不出现，可以重启电脑，或者在任务管理器里找到「Windows 资源管理器」，右键选「重新启动」。</li><li>安装时选错了范围：安装程序可以选「为当前用户安装」（不需要管理员权限）或「为所有用户安装」（需要管理员权限）。选了为所有用户安装却没有用管理员身份运行，可能装不上。重新运行 LEInstaller，按实际情况选择，再安装一次。</li><li>对着快捷方式右键：请对着游戏目录里真正的 .exe 文件右键，快捷方式上的右键菜单可能不显示这一项。</li></ul>
+<h2>不依赖右键菜单的办法</h2>
+<p>如果按上面查完还是没有这一项，可以不用右键菜单：打开 Locale Emulator 文件夹里的配置程序，给游戏建一个按日文区域运行的快捷方式。以后双击这个快捷方式，就会以日文区域启动游戏，效果和右键菜单里选 Run in Japanese 一样。</p>
+<h2>找到菜单之后</h2>
+<p>在右键菜单里选 Locale Emulator，再选 Run in Japanese 运行游戏。它只对这一个程序模拟日文区域，不用改整个系统的区域设置，也不会影响别的软件。什么时候该用它、安装步骤和乱码的其他原因，可以看 <a href="https://fcnso.com.cn/illusion/locale-emulator-japanese-games.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261217&amp;utm_content=letut">Locale Emulator 教程</a>。</p>
+<h2>排查顺序小结</h2>
+<ol><li>Windows 11 先点「显示更多选项」。</li><li>确认 Locale Emulator 的文件夹没有被移动、改名或删除。</li><li>重启资源管理器，或者重启电脑。</li><li>重新运行 LEInstaller 安装一次，为所有用户安装时用管理员身份运行。</li><li>对着真正的 exe 右键，不要对快捷方式右键。</li><li>仍然没有，就用配置程序建一个按日文区域运行的快捷方式。</li></ol>
+<p>按这个顺序逐项排除，一般能找到菜单不出现的原因，不必反复卸载重装。</p>
+<p>完整说明见 <a href="https://fcnso.com.cn/illusion/locale-emulator-menu-missing.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261217&amp;utm_content=p5">Locale Emulator 右键没有选项怎么办</a>。</p>
+<p>需要整理好的整合版和资源，可以去 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261217&amp;utm_content=il">illusiong.com</a> 看看。</p>
+<p>本文与 ILLUSION、ILLGAMES 无隶属关系，只整理使用经验。</p>
+</body>
+</html>
