@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BepInEx 黑色控制台不显示、插件不加载怎么办：先开控制台，再按日志、位数、构建、目录四步查</title>
+<meta name="description" content="BepInEx 黑色控制台不显示、插件不加载怎么办：先开控制台，再按日志、位数、构建、目录四步查">
+<link rel="canonical" href="https://wailianbot1.github.io/fcnso-com-cn/bepinex-kongzhitai-chajian-bujiazai.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/fcnso-com-cn/">资料笔记</a></p>
+<h1>BepInEx 黑色控制台不显示、插件不加载怎么办：先开控制台，再按日志、位数、构建、目录四步查</h1>
+<p>给 HS2、AI少女装插件，都要先装 BepInEx。装完启动游戏，有人发现没有弹出那个黑色的控制台窗口，插件也没有生效，就以为 BepInEx 没装上。其实控制台不显示不一定是出错，要先分清是「控制台被关了」还是「框架根本没运行」。下面按顺序讲。</p>
+<p>HS2 和 AI少女只能在电脑（Windows）上玩，没有手机版。本文的排查步骤也只针对电脑版。</p>
+<h2>先分清：控制台没显示，不等于 BepInEx 没运行</h2>
+<p>BepInEx 的黑色控制台窗口可以在配置里打开或关闭。它不显示，可能只是被关掉了，框架和插件其实已经在工作。判断框架有没有运行，最直接的办法是看有没有生成这两个文件：</p>
+<ul><li>BepInEx\config\BepInEx.cfg：第一次运行后生成的配置文件。</li><li>BepInEx\LogOutput.log：运行日志，里面记录了加载了哪些插件、有没有报错。</li></ul>
+<p>启动一次游戏，再打开游戏目录里的 BepInEx 文件夹。如果这两个文件出现了，说明 BepInEx 已经运行，接着看日志里插件有没有加载；如果两个文件都没有，说明框架没被游戏加载，按后面的步骤查安装。</p>
+<h2>想看到控制台怎么设置</h2>
+<p>打开 BepInEx\config\BepInEx.cfg，找到 [Logging.Console] 这一段，把下面的 Enabled 改成 true，保存后重新启动游戏。如果配置文件还没生成，就说明框架还没运行过，先解决安装问题。</p>
+<p>控制台窗口里会实时显示加载过程和报错，排查插件问题时比看日志方便。</p>
+<h2>第一步：看日志里插件加载了没有</h2>
+<p>打开 LogOutput.log，找里面列出的已加载插件。</p>
+<ul><li>列出了你装的插件，但游戏里没效果：可能是插件本身的设置、版本或插件之间的冲突，逐个排查。</li><li>没有列出插件：看 plugins 文件夹里有没有放插件的 dll，以及日志里有没有加载失败的报错。</li><li>日志怎么看，可以参考 <a href="https://fcnso.com.cn/illusion/ai-shoujo-bepinex-log.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261218&amp;utm_content=log">BepInEx 日志怎么读</a>。</li></ul>
+<h2>第二步：位数，x64 还是 x86</h2>
+<p>BepInEx 分 x64 和 x86 两种构建，要和游戏的位数一致。判断方法：运行游戏，在任务管理器里看进程名后面有没有「(32 位)」，有就用 x86，没有就用 x64。位数选错，框架不会加载。</p>
+<h2>第三步：构建，Mono 还是 IL2CPP</h2>
+<p>Unity 游戏有 Mono 和 IL2CPP 两种运行方式。游戏目录里有 Managed 文件夹的是 Mono 构建，有 il2cpp_data 文件夹的是 IL2CPP 构建，两种要用各自对应的 BepInEx。HS2 和 AI少女的社区补丁 HF Patch 安装的都是 BepInEx 5.4.23.5，可以拿来对照。如果已经装了 HF Patch，不要再另外覆盖一个不同版本。</p>
+<h2>第四步：目录，解压到了哪里</h2>
+<p>BepInEx 要解压到游戏根目录，也就是游戏启动程序所在的那一层。解压后，游戏根目录里应该能直接看到 winhttp.dll、doorstop_config.ini 和 BepInEx 文件夹。</p>
+<p>常见的放错情况：</p>
+<ul><li>解压后外面多套了一层文件夹，真正的文件在里面那一层。</li><li>解压到了游戏根目录的上一级，或者某个子文件夹里。</li><li>把文件放进了桌面，而不是游戏真正的安装目录。</li></ul>
+<h2>其他可能</h2>
+<ul><li>路径太长或有中文、特殊字符：BepInEx 文档建议游戏路径不要太长，只用英文字母、数字和常见标点。可以放到 D:\Games\HS2 这样的短路径试试。</li><li>杀毒软件隔离了 winhttp.dll 或 BepInEx 里的文件：在杀毒软件的隔离区里查看，确认是误报后恢复，并把游戏目录加入排除项。</li><li>游戏装在 Program Files 下面，写入文件受权限限制：可以试试用管理员身份运行游戏。</li><li>以前装过别的改动框架：Managed 文件夹里可能有不兼容的 dll。Steam 版可以删掉 Managed 文件夹，再用 Steam 的「验证游戏文件完整性」恢复。</li></ul>
+<h2>排查顺序小结</h2>
+<ol><li>看 BepInEx.cfg 和 LogOutput.log 有没有生成。</li><li>生成了，就看日志里插件有没有加载；想看控制台，就把 [Logging.Console] 的 Enabled 改成 true。</li><li>没生成，就核对位数（x64/x86）和构建（Mono/IL2CPP）。</li><li>确认解压在游戏根目录，没有多套一层文件夹。</li><li>检查路径、杀毒软件和权限。</li></ol>
+<p>完整的排查说明见 <a href="https://fcnso.com.cn/illusion/bepinex-install-failed.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261218&amp;utm_content=p1">BepInEx 安装失败排查</a>。</p>
+<p>需要整理好的整合版和插件资源，可以去 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261218&amp;utm_content=il">illusiong.com</a> 看看。</p>
+<p>本文与 ILLUSION、ILLGAMES 无隶属关系，只整理安装和排查的经验。</p>
+</body>
+</html>
