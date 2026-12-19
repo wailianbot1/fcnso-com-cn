@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女角色卡放进去读不出来、缺服装配件或读取报错怎么办：按看不到、缺东西、报错三种情况排查</title>
+<meta name="description" content="AI少女角色卡放进去读不出来、缺服装配件或读取报错怎么办：按看不到、缺东西、报错三种情况排查">
+<link rel="canonical" href="https://wailianbot1.github.io/fcnso-com-cn/ai-shoujo-jiaoseka-dubuchu.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/fcnso-com-cn/">资料笔记</a></p>
+<h1>AI少女角色卡放进去读不出来、缺服装配件或读取报错怎么办：按看不到、缺东西、报错三种情况排查</h1>
+<p>把 AI少女的角色卡放进了文件夹，打开游戏却在读取列表里找不到；或者能读出来，但发型、衣服、配件变成了默认的样子；又或者读取时弹出报错。这三种情况的原因不一样，处理办法也不同。下面分开排查。</p>
+<p>AI少女只能在电脑（Windows）上玩，没有手机版。下面的路径和步骤都针对电脑版。</p>
+<h2>先确认卡片放的位置</h2>
+<p>角色卡是一张 PNG 图片，要放在游戏根目录下的 UserData\chara 里：</p>
+<ul><li>女性角色卡：游戏根目录\UserData\chara\female</li><li>男性角色卡：游戏根目录\UserData\chara\male</li></ul>
+<p>常见的放错情况：</p>
+<ul><li>放进了 coordinate 文件夹，那里放的是服装卡，角色卡放进去在角色制作里找不到。</li><li>放进了游戏根目录的上一级或下一级，打开的不是真正的安装目录。</li><li>下载的是压缩包，没有解压就直接把压缩包放了进去。</li><li>女性角色卡放进了 male，或者男性角色卡放进了 female。</li></ul>
+<h2>情况一：读取列表里看不到卡片</h2>
+<ol><li>按上面检查文件夹位置。</li><li>确认文件是完整的 PNG。文件大小明显不对，或者后缀被改成了别的，可能下载时出了问题，重新下载一次。</li><li>确认已经进入角色制作，并且选对了性别，再打开「设置」→「角色卡片」→「读取」。</li><li>卡片放在子文件夹里时，列表里也能读取，但如果子文件夹层级太多、路径太长，可以先把卡片直接放到 female 或 male 里试试。</li><li>重启游戏后再看一次列表。</li></ol>
+<h2>情况二：读出来缺发型、衣服或配件</h2>
+<p>角色卡只记录了用了哪些 MOD 里的哪些物品，并不包含 MOD 本身。本地没有卡片用到的 zipmod 时，缺的部分会显示成默认的发型、服装或配件，游戏左上角会提示缺少的 zipmod 名称和作者。</p>
+<p>处理办法：</p>
+<ul><li>按提示的名称找到对应的 zipmod，放进游戏根目录的 mods 文件夹，重启游戏后再读取一次。</li><li>zipmod 由 Sideloader 插件读取，确认这个插件已经装好并能正常加载。</li><li>整合包附带的 KKManager 可以用来查看和管理已经安装的 MOD，看看缺的那个是不是装了但没启用。</li><li>zipmod 本身也有版本，旧版本可能缺少卡片用到的物品，可以换成较新的版本。</li><li>如果提示的是私人发布或已经下架的 MOD，可能找不到，这时只能换一张卡，或者向卡片作者询问。</li></ul>
+<h2>情况三：读取时报错或读出来不正常</h2>
+<ul><li>读取后角色的身材、脸型和预览不一样：可能缺少扩展数据相关的插件，卡片里记录的扩展数据没有被读取。按卡片说明或游戏的插件列表，确认需要的插件已经装好。</li><li>读取后游戏卡住或报错：可能是某个插件版本太旧，或者插件之间冲突。先把最近新装的插件移出（移到别的文件夹备份，不要直接删），重启游戏再读取，看问题是否消失。</li><li>游戏版本和卡片不一致：卡片如果是在较新版本或装了较多插件的环境里做的，在旧环境里可能显示不全。先确认游戏和插件都已更新。</li><li>BepInEx 没有正常运行时，依赖它的插件也不会加载，可以看 BepInEx\LogOutput.log 里有没有报错。</li></ul>
+<h2>读取前的注意事项</h2>
+<ul><li>读取会覆盖编辑界面里还没保存的内容，读取前先保存自己正在做的角色。</li><li>可以勾选要读取的项目，只读取脸、身材、发型或服装中的几项。</li><li>重装游戏或换电脑前，备份整个 UserData 文件夹，角色卡就不会丢。</li></ul>
+<h2>排查顺序小结</h2>
+<ol><li>确认卡片放在 UserData\chara\female 或 male，并且已经解压。</li><li>看不到卡片：检查文件是否完整、性别是否选对。</li><li>缺发型、衣服、配件：按提示补齐 zipmod，确认 Sideloader 正常。</li><li>报错或显示不正常：检查扩展数据插件、插件版本和冲突，看 BepInEx 日志。</li></ol>
+<p>导入步骤的完整说明见 <a href="https://fcnso.com.cn/illusion/ai-shoujo-card-import.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261219&amp;utm_content=p3">AI少女角色卡怎么导入</a>；读不出来的更多原因见 <a href="https://fcnso.com.cn/illusion/ai-shoujo-card-not-showing.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261219&amp;utm_content=card">人物卡读不出来的六个原因</a>。</p>
+<p>需要整理好的整合版和角色卡资源，可以去 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=20261219&amp;utm_content=il">illusiong.com</a> 看看。</p>
+<p>本文与 ILLUSION、ILLGAMES 无隶属关系，只整理使用经验。</p>
+</body>
+</html>
